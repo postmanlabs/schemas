@@ -1,0 +1,1219 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"anyOf": [
+		{
+			"type": "object",
+			"properties": {
+				"id": {
+					"description": "Identifier of the collection.",
+					"type": "string"
+				},
+				"name": {
+					"description": "Display name of the collection.",
+					"type": "string"
+				},
+				"description": {
+					"description": "Markdown documentation.",
+					"type": "string"
+				},
+				"variables": {
+					"description": "Variables available to every request in the collection.",
+					"oneOf": [
+						{
+							"type": "array",
+							"items": {
+								"oneOf": [
+									{
+										"type": "object",
+										"properties": {
+											"key": {
+												"type": "string",
+												"description": "Name of the variable."
+											},
+											"secret": {
+												"type": "boolean",
+												"const": true,
+												"description": "Whether the variable references a secret rather than an inline value."
+											},
+											"disabled": {
+												"description": "Whether the variable is excluded from resolution.",
+												"type": "boolean"
+											},
+											"description": {
+												"description": "Human-readable note about the variable.",
+												"type": "string"
+											},
+											"source": {
+												"description": "Vault the value is read from at run time.",
+												"oneOf": [
+													{
+														"type": "object",
+														"properties": {
+															"provider": {
+																"type": "string",
+																"const": "postman",
+																"description": "Vault provider the secret is read from."
+															},
+															"postman": {
+																"oneOf": [
+																	{
+																		"type": "object",
+																		"properties": {
+																			"type": {
+																				"type": "string",
+																				"const": "local",
+																				"description": "Whether the Postman vault is stored locally or in the cloud."
+																			},
+																			"secretId": {
+																				"type": "string",
+																				"description": "Identifier of the secret."
+																			},
+																			"vaultId": {
+																				"description": "Identifier of the local vault holding the secret.",
+																				"type": "string"
+																			}
+																		},
+																		"required": [
+																			"type",
+																			"secretId"
+																		],
+																		"additionalProperties": false
+																	},
+																	{
+																		"type": "object",
+																		"properties": {
+																			"type": {
+																				"type": "string",
+																				"const": "cloud",
+																				"description": "Whether the Postman vault is stored locally or in the cloud."
+																			},
+																			"secretId": {
+																				"type": "string",
+																				"description": "Identifier of the secret."
+																			},
+																			"vaultId": {
+																				"type": "string",
+																				"description": "Identifier of the cloud vault holding the secret."
+																			}
+																		},
+																		"required": [
+																			"type",
+																			"secretId",
+																			"vaultId"
+																		],
+																		"additionalProperties": false
+																	}
+																],
+																"description": "Location of the secret in a Postman vault."
+															}
+														},
+														"required": [
+															"provider",
+															"postman"
+														],
+														"additionalProperties": false,
+														"description": "Postman vault source."
+													},
+													{
+														"type": "object",
+														"properties": {
+															"provider": {
+																"type": "string",
+																"const": "azure",
+																"description": "Vault provider the secret is read from."
+															},
+															"azure": {
+																"type": "object",
+																"properties": {
+																	"secretId": {
+																		"type": "string",
+																		"description": "Identifier of the secret."
+																	}
+																},
+																"required": [
+																	"secretId"
+																],
+																"additionalProperties": false,
+																"description": "Location of the secret in Azure Key Vault."
+															}
+														},
+														"required": [
+															"provider",
+															"azure"
+														],
+														"additionalProperties": false,
+														"description": "Azure vault source."
+													},
+													{
+														"type": "object",
+														"properties": {
+															"provider": {
+																"type": "string",
+																"const": "1password",
+																"description": "Vault provider the secret is read from."
+															},
+															"1password": {
+																"type": "object",
+																"properties": {
+																	"secretReference": {
+																		"type": "string",
+																		"description": "1Password secret reference URI, such as `op://vault/item/field`."
+																	}
+																},
+																"required": [
+																	"secretReference"
+																],
+																"additionalProperties": false,
+																"description": "Location of the secret in 1Password."
+															}
+														},
+														"required": [
+															"provider",
+															"1password"
+														],
+														"additionalProperties": false,
+														"description": "1Password vault source."
+													},
+													{
+														"type": "object",
+														"properties": {
+															"provider": {
+																"type": "string",
+																"const": "aws",
+																"description": "Vault provider the secret is read from."
+															},
+															"aws": {
+																"type": "object",
+																"properties": {
+																	"secretArn": {
+																		"type": "string",
+																		"description": "ARN of the secret in AWS Secrets Manager."
+																	},
+																	"roleArn": {
+																		"description": "ARN of the role assumed to read the secret.",
+																		"type": "string"
+																	},
+																	"version": {
+																		"description": "Version of the secret to read. Defaults to the current one.",
+																		"type": "string"
+																	},
+																	"format": {
+																		"description": "How the stored secret value is encoded.",
+																		"type": "string",
+																		"enum": [
+																			"json",
+																			"plaintext"
+																		]
+																	}
+																},
+																"required": [
+																	"secretArn"
+																],
+																"additionalProperties": false,
+																"description": "Location of the secret in AWS Secrets Manager."
+															}
+														},
+														"required": [
+															"provider",
+															"aws"
+														],
+														"additionalProperties": false,
+														"description": "AWS vault source."
+													},
+													{
+														"type": "object",
+														"properties": {
+															"provider": {
+																"type": "string",
+																"const": "hashicorp",
+																"description": "Vault provider the secret is read from."
+															},
+															"hashicorp": {
+																"type": "object",
+																"properties": {
+																	"engine": {
+																		"type": "string",
+																		"description": "Name of the Vault secrets engine holding the secret."
+																	},
+																	"path": {
+																		"type": "string",
+																		"description": "Path to the secret within the engine."
+																	},
+																	"key": {
+																		"type": "string",
+																		"description": "Key to read from the secret."
+																	},
+																	"version": {
+																		"description": "Version of the secret to read. Defaults to the current one.",
+																		"type": "string"
+																	}
+																},
+																"required": [
+																	"engine",
+																	"path",
+																	"key"
+																],
+																"additionalProperties": false,
+																"description": "Location of the secret in HashiCorp Vault."
+															}
+														},
+														"required": [
+															"provider",
+															"hashicorp"
+														],
+														"additionalProperties": false,
+														"description": "HashiCorp vault source."
+													},
+													{
+														"type": "object",
+														"properties": {
+															"provider": {
+																"type": "string",
+																"const": "passport",
+																"description": "Vault provider the secret is read from."
+															},
+															"passport": {
+																"type": "object",
+																"properties": {
+																	"provider": {
+																		"type": "string",
+																		"description": "Name of the upstream provider Passport brokers access to."
+																	},
+																	"proxyId": {
+																		"type": "string",
+																		"description": "Identifier of the Passport proxy serving the secret."
+																	},
+																	"pointer": {
+																		"type": "string",
+																		"description": "JSON pointer to the value within the brokered payload."
+																	},
+																	"namespaceId": {
+																		"description": "Identifier of the namespace the secret belongs to.",
+																		"type": "string"
+																	}
+																},
+																"required": [
+																	"provider",
+																	"proxyId",
+																	"pointer"
+																],
+																"additionalProperties": false,
+																"description": "Location of the secret behind a Passport proxy."
+															}
+														},
+														"required": [
+															"provider",
+															"passport"
+														],
+														"additionalProperties": false,
+														"description": "Passport vault source."
+													}
+												]
+											}
+										},
+										"required": [
+											"key",
+											"secret"
+										],
+										"additionalProperties": false
+									},
+									{
+										"type": "object",
+										"properties": {
+											"key": {
+												"type": "string",
+												"description": "Name of the variable."
+											},
+											"value": {
+												"description": "Value substituted wherever the variable is referenced."
+											},
+											"disabled": {
+												"description": "Whether the variable is excluded from resolution.",
+												"type": "boolean"
+											},
+											"secret": {
+												"type": "boolean",
+												"const": false,
+												"description": "Whether the variable references a secret rather than an inline value."
+											},
+											"description": {
+												"description": "Human-readable note about the variable.",
+												"type": "string"
+											}
+										},
+										"required": [
+											"key"
+										],
+										"additionalProperties": false
+									}
+								]
+							}
+						},
+						{
+							"type": "object",
+							"propertyNames": {
+								"type": "string"
+							},
+							"additionalProperties": {}
+						}
+					]
+				},
+				"scripts": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"graphql:beforeQuery",
+									"graphql:afterResponse",
+									"grpc:beforeInvoke",
+									"grpc:onIncomingMessage",
+									"grpc:afterResponse",
+									"http:beforeRequest",
+									"http:afterResponse",
+									"kafka:beforeConsume",
+									"kafka:onIncomingMessage",
+									"kafka:afterConsume",
+									"kafka:beforeProduce",
+									"kafka:afterProduce",
+									"mcp:beforeConnect",
+									"mcp:afterConnect",
+									"mcp:afterResponse",
+									"mcp:afterDisconnect"
+								],
+								"description": "Lifecycle point the script runs at."
+							},
+							"code": {
+								"type": "string",
+								"description": "Source of the script."
+							},
+							"language": {
+								"description": "Language the script is written in.",
+								"type": "string",
+								"enum": [
+									"text/javascript"
+								]
+							},
+							"packages": {
+								"type": "object",
+								"propertyNames": {
+									"type": "string"
+								},
+								"additionalProperties": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"description": "Identifier of the package."
+										}
+									},
+									"required": [
+										"id"
+									],
+									"additionalProperties": false
+								},
+								"description": "Package Library packages the script imports, keyed by the name it imports them under."
+							},
+							"requests": {
+								"type": "object",
+								"propertyNames": {
+									"type": "string"
+								},
+								"additionalProperties": {
+									"type": "object",
+									"properties": {
+										"workspace": {
+											"type": "string",
+											"description": "Identifier of the workspace."
+										},
+										"collection": {
+											"type": "string",
+											"description": "Identifier of the collection."
+										},
+										"location": {
+											"type": "array",
+											"items": {
+												"type": "string"
+											},
+											"description": "Path to the request, from the collection root."
+										}
+									},
+									"required": [
+										"workspace",
+										"collection",
+										"location"
+									],
+									"additionalProperties": false
+								},
+								"description": "Collection requests the script sends, keyed by the name it references them under."
+							}
+						},
+						"required": [
+							"type",
+							"code"
+						],
+						"additionalProperties": false
+					},
+					"description": "Scripts that run on events in the request execution lifecycle."
+				},
+				"auth": {
+					"description": "Credentials inherited by every request in the collection.",
+					"oneOf": [
+						{
+							"oneOf": [
+								{
+									"type": "object",
+									"properties": {
+										"id": {
+											"description": "Identifier of the credential set.",
+											"type": "string"
+										},
+										"name": {
+											"description": "Display name of the credential set.",
+											"type": "string"
+										},
+										"description": {
+											"description": "Human-readable note about the credential set.",
+											"type": "string"
+										},
+										"type": {
+											"type": "string",
+											"const": "noauth",
+											"description": "No authorization."
+										}
+									},
+									"required": [
+										"type"
+									],
+									"additionalProperties": false
+								},
+								{
+									"type": "object",
+									"properties": {
+										"name": {
+											"description": "Display name of the credential set.",
+											"type": "string"
+										},
+										"description": {
+											"description": "Human-readable note about the credential set.",
+											"type": "string"
+										},
+										"credentials": {
+											"description": "Credential fields for the auth type, as key-value pairs.",
+											"oneOf": [
+												{
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"key": {
+																"type": "string",
+																"description": "Name of the credential field."
+															},
+															"value": {
+																"description": "Value of the credential field."
+															}
+														},
+														"required": [
+															"key",
+															"value"
+														],
+														"additionalProperties": false
+													},
+													"description": "Credential fields for the auth type, as key-value pairs."
+												},
+												{
+													"type": "object",
+													"propertyNames": {
+														"type": "string"
+													},
+													"additionalProperties": {},
+													"description": "Credential fields for the auth type, as key-value pairs."
+												}
+											]
+										},
+										"type": {
+											"type": "string",
+											"enum": [
+												"awsv4",
+												"basic",
+												"bearer",
+												"hawk",
+												"oauth1",
+												"oauth2",
+												"apikey",
+												"edgegrid",
+												"jwt",
+												"digest",
+												"ntlm",
+												"asap",
+												"azure",
+												"sasl"
+											],
+											"description": "Auth scheme to apply."
+										}
+									},
+									"required": [
+										"type"
+									],
+									"additionalProperties": false
+								}
+							]
+						},
+						{
+							"type": "array",
+							"items": {
+								"oneOf": [
+									{
+										"type": "object",
+										"properties": {
+											"id": {
+												"type": "string",
+												"description": "Identifier of the credential set."
+											},
+											"name": {
+												"type": "string",
+												"description": "Display name of the credential set."
+											},
+											"description": {
+												"description": "Human-readable note about the credential set.",
+												"type": "string"
+											},
+											"rules": {
+												"description": "Conditions that select this credential set. A request uses the first set whose rules all match.",
+												"oneOf": [
+													{
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"key": {
+																	"type": "string",
+																	"enum": [
+																		"url"
+																	],
+																	"description": "Property the rule matches on."
+																},
+																"value": {
+																	"type": "string",
+																	"description": "Value the property has to match."
+																}
+															},
+															"required": [
+																"key",
+																"value"
+															],
+															"additionalProperties": false
+														},
+														"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
+													},
+													{
+														"type": "object",
+														"properties": {
+															"url": {
+																"type": "string",
+																"description": "URL pattern the credential set matches."
+															}
+														},
+														"required": [
+															"url"
+														],
+														"additionalProperties": false,
+														"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
+													}
+												]
+											},
+											"type": {
+												"type": "string",
+												"const": "noauth",
+												"description": "No authorization."
+											}
+										},
+										"required": [
+											"id",
+											"name",
+											"type"
+										],
+										"additionalProperties": false
+									},
+									{
+										"type": "object",
+										"properties": {
+											"id": {
+												"type": "string",
+												"description": "Identifier of the credential set."
+											},
+											"name": {
+												"type": "string",
+												"description": "Display name of the credential set."
+											},
+											"description": {
+												"description": "Human-readable note about the credential set.",
+												"type": "string"
+											},
+											"rules": {
+												"description": "Conditions that select this credential set. A request uses the first set whose rules all match.",
+												"oneOf": [
+													{
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"key": {
+																	"type": "string",
+																	"enum": [
+																		"url"
+																	],
+																	"description": "Property the rule matches on."
+																},
+																"value": {
+																	"type": "string",
+																	"description": "Value the property has to match."
+																}
+															},
+															"required": [
+																"key",
+																"value"
+															],
+															"additionalProperties": false
+														},
+														"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
+													},
+													{
+														"type": "object",
+														"properties": {
+															"url": {
+																"type": "string",
+																"description": "URL pattern the credential set matches."
+															}
+														},
+														"required": [
+															"url"
+														],
+														"additionalProperties": false,
+														"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
+													}
+												]
+											},
+											"credentials": {
+												"description": "Credential fields for the auth type, as key-value pairs.",
+												"oneOf": [
+													{
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"key": {
+																	"type": "string",
+																	"description": "Name of the credential field."
+																},
+																"value": {
+																	"description": "Value of the credential field."
+																}
+															},
+															"required": [
+																"key",
+																"value"
+															],
+															"additionalProperties": false
+														},
+														"description": "Credential fields for the auth type, as key-value pairs."
+													},
+													{
+														"type": "object",
+														"propertyNames": {
+															"type": "string"
+														},
+														"additionalProperties": {},
+														"description": "Credential fields for the auth type, as key-value pairs."
+													}
+												]
+											},
+											"type": {
+												"type": "string",
+												"enum": [
+													"awsv4",
+													"basic",
+													"bearer",
+													"hawk",
+													"oauth1",
+													"oauth2",
+													"apikey",
+													"edgegrid",
+													"jwt",
+													"digest",
+													"ntlm",
+													"asap",
+													"azure",
+													"sasl"
+												],
+												"description": "Auth scheme to apply."
+											}
+										},
+										"required": [
+											"id",
+											"name",
+											"type"
+										],
+										"additionalProperties": false
+									}
+								]
+							}
+						}
+					]
+				},
+				"$kind": {
+					"type": "string",
+					"const": "collection",
+					"description": "Type identifier for the definition file."
+				}
+			},
+			"required": [
+				"$kind"
+			],
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 collection definition file"
+		},
+		{
+			"type": "object",
+			"properties": {
+				"id": {
+					"description": "Identifier of the folder.",
+					"type": "string"
+				},
+				"name": {
+					"description": "Display name of the folder.",
+					"type": "string"
+				},
+				"description": {
+					"description": "Markdown documentation.",
+					"type": "string"
+				},
+				"scripts": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"graphql:beforeQuery",
+									"graphql:afterResponse",
+									"grpc:beforeInvoke",
+									"grpc:onIncomingMessage",
+									"grpc:afterResponse",
+									"http:beforeRequest",
+									"http:afterResponse",
+									"kafka:beforeConsume",
+									"kafka:onIncomingMessage",
+									"kafka:afterConsume",
+									"kafka:beforeProduce",
+									"kafka:afterProduce",
+									"mcp:beforeConnect",
+									"mcp:afterConnect",
+									"mcp:afterResponse",
+									"mcp:afterDisconnect"
+								],
+								"description": "Lifecycle point the script runs at."
+							},
+							"code": {
+								"type": "string",
+								"description": "Source of the script."
+							},
+							"language": {
+								"description": "Language the script is written in.",
+								"type": "string",
+								"enum": [
+									"text/javascript"
+								]
+							},
+							"packages": {
+								"type": "object",
+								"propertyNames": {
+									"type": "string"
+								},
+								"additionalProperties": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"description": "Identifier of the package."
+										}
+									},
+									"required": [
+										"id"
+									],
+									"additionalProperties": false
+								},
+								"description": "Package Library packages the script imports, keyed by the name it imports them under."
+							},
+							"requests": {
+								"type": "object",
+								"propertyNames": {
+									"type": "string"
+								},
+								"additionalProperties": {
+									"type": "object",
+									"properties": {
+										"workspace": {
+											"type": "string",
+											"description": "Identifier of the workspace."
+										},
+										"collection": {
+											"type": "string",
+											"description": "Identifier of the collection."
+										},
+										"location": {
+											"type": "array",
+											"items": {
+												"type": "string"
+											},
+											"description": "Path to the request, from the collection root."
+										}
+									},
+									"required": [
+										"workspace",
+										"collection",
+										"location"
+									],
+									"additionalProperties": false
+								},
+								"description": "Collection requests the script sends, keyed by the name it references them under."
+							}
+						},
+						"required": [
+							"type",
+							"code"
+						],
+						"additionalProperties": false
+					},
+					"description": "Scripts that run on events in the request execution lifecycle."
+				},
+				"auth": {
+					"description": "Credentials inherited by every request in the folder.",
+					"oneOf": [
+						{
+							"oneOf": [
+								{
+									"type": "object",
+									"properties": {
+										"id": {
+											"description": "Identifier of the credential set.",
+											"type": "string"
+										},
+										"name": {
+											"description": "Display name of the credential set.",
+											"type": "string"
+										},
+										"description": {
+											"description": "Human-readable note about the credential set.",
+											"type": "string"
+										},
+										"type": {
+											"type": "string",
+											"const": "noauth",
+											"description": "No authorization."
+										}
+									},
+									"required": [
+										"type"
+									],
+									"additionalProperties": false
+								},
+								{
+									"type": "object",
+									"properties": {
+										"name": {
+											"description": "Display name of the credential set.",
+											"type": "string"
+										},
+										"description": {
+											"description": "Human-readable note about the credential set.",
+											"type": "string"
+										},
+										"credentials": {
+											"description": "Credential fields for the auth type, as key-value pairs.",
+											"oneOf": [
+												{
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"key": {
+																"type": "string",
+																"description": "Name of the credential field."
+															},
+															"value": {
+																"description": "Value of the credential field."
+															}
+														},
+														"required": [
+															"key",
+															"value"
+														],
+														"additionalProperties": false
+													},
+													"description": "Credential fields for the auth type, as key-value pairs."
+												},
+												{
+													"type": "object",
+													"propertyNames": {
+														"type": "string"
+													},
+													"additionalProperties": {},
+													"description": "Credential fields for the auth type, as key-value pairs."
+												}
+											]
+										},
+										"type": {
+											"type": "string",
+											"enum": [
+												"awsv4",
+												"basic",
+												"bearer",
+												"hawk",
+												"oauth1",
+												"oauth2",
+												"apikey",
+												"edgegrid",
+												"jwt",
+												"digest",
+												"ntlm",
+												"asap",
+												"azure",
+												"sasl"
+											],
+											"description": "Auth scheme to apply."
+										}
+									},
+									"required": [
+										"type"
+									],
+									"additionalProperties": false
+								}
+							]
+						},
+						{
+							"type": "array",
+							"items": {
+								"oneOf": [
+									{
+										"type": "object",
+										"properties": {
+											"id": {
+												"type": "string",
+												"description": "Identifier of the credential set."
+											},
+											"name": {
+												"type": "string",
+												"description": "Display name of the credential set."
+											},
+											"description": {
+												"description": "Human-readable note about the credential set.",
+												"type": "string"
+											},
+											"rules": {
+												"description": "Conditions that select this credential set. A request uses the first set whose rules all match.",
+												"oneOf": [
+													{
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"key": {
+																	"type": "string",
+																	"enum": [
+																		"url"
+																	],
+																	"description": "Property the rule matches on."
+																},
+																"value": {
+																	"type": "string",
+																	"description": "Value the property has to match."
+																}
+															},
+															"required": [
+																"key",
+																"value"
+															],
+															"additionalProperties": false
+														},
+														"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
+													},
+													{
+														"type": "object",
+														"properties": {
+															"url": {
+																"type": "string",
+																"description": "URL pattern the credential set matches."
+															}
+														},
+														"required": [
+															"url"
+														],
+														"additionalProperties": false,
+														"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
+													}
+												]
+											},
+											"type": {
+												"type": "string",
+												"const": "noauth",
+												"description": "No authorization."
+											}
+										},
+										"required": [
+											"id",
+											"name",
+											"type"
+										],
+										"additionalProperties": false
+									},
+									{
+										"type": "object",
+										"properties": {
+											"id": {
+												"type": "string",
+												"description": "Identifier of the credential set."
+											},
+											"name": {
+												"type": "string",
+												"description": "Display name of the credential set."
+											},
+											"description": {
+												"description": "Human-readable note about the credential set.",
+												"type": "string"
+											},
+											"rules": {
+												"description": "Conditions that select this credential set. A request uses the first set whose rules all match.",
+												"oneOf": [
+													{
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"key": {
+																	"type": "string",
+																	"enum": [
+																		"url"
+																	],
+																	"description": "Property the rule matches on."
+																},
+																"value": {
+																	"type": "string",
+																	"description": "Value the property has to match."
+																}
+															},
+															"required": [
+																"key",
+																"value"
+															],
+															"additionalProperties": false
+														},
+														"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
+													},
+													{
+														"type": "object",
+														"properties": {
+															"url": {
+																"type": "string",
+																"description": "URL pattern the credential set matches."
+															}
+														},
+														"required": [
+															"url"
+														],
+														"additionalProperties": false,
+														"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
+													}
+												]
+											},
+											"credentials": {
+												"description": "Credential fields for the auth type, as key-value pairs.",
+												"oneOf": [
+													{
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"key": {
+																	"type": "string",
+																	"description": "Name of the credential field."
+																},
+																"value": {
+																	"description": "Value of the credential field."
+																}
+															},
+															"required": [
+																"key",
+																"value"
+															],
+															"additionalProperties": false
+														},
+														"description": "Credential fields for the auth type, as key-value pairs."
+													},
+													{
+														"type": "object",
+														"propertyNames": {
+															"type": "string"
+														},
+														"additionalProperties": {},
+														"description": "Credential fields for the auth type, as key-value pairs."
+													}
+												]
+											},
+											"type": {
+												"type": "string",
+												"enum": [
+													"awsv4",
+													"basic",
+													"bearer",
+													"hawk",
+													"oauth1",
+													"oauth2",
+													"apikey",
+													"edgegrid",
+													"jwt",
+													"digest",
+													"ntlm",
+													"asap",
+													"azure",
+													"sasl"
+												],
+												"description": "Auth scheme to apply."
+											}
+										},
+										"required": [
+											"id",
+											"name",
+											"type"
+										],
+										"additionalProperties": false
+									}
+								]
+							}
+						}
+					]
+				},
+				"order": {
+					"description": "Fractional index that orders the file among its siblings. Lower values come first.",
+					"type": "number"
+				},
+				"$kind": {
+					"type": "string",
+					"const": "collection",
+					"description": "Type identifier for the definition file."
+				}
+			},
+			"required": [
+				"$kind"
+			],
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 folder definition file"
+		}
+	],
+	"title": "Postman Collection v3.0.0 definition file",
+	"description": "Collection or folder definition file."
+}

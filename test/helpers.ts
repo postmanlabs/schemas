@@ -102,3 +102,21 @@ export function createAjv(draft: Draft): AjvInstance {
 
   return ajv;
 }
+
+export const FS_VERSION = 'v3.0.0';
+export const FS_SCHEMA_DIR = path.join(SCHEMA_DIR, 'draft-07', FS_VERSION, 'fs');
+
+/**
+ * The yaml-language-server glob for each schema in FS_SCHEMA_DIR, as documented in
+ * llms.txt and the README. From v3-sdk packages/serialize/src/filePath.ts.
+ */
+export const FS_GLOBS = {
+  definition: '**/.resources/definition.{yaml,yml}',
+  request: '**/*.request.{yaml,yml}',
+  example: '**/.resources/*.resources/examples/*.example.{yaml,yml}',
+  message: '**/.resources/*.resources/messages/*.message.{yaml,yml}',
+} as const;
+
+export type FsKind = keyof typeof FS_GLOBS;
+export const FS_KINDS = Object.keys(FS_GLOBS) as FsKind[];
+export const fsSchemaPath = (kind: FsKind): string => `/collection/${FS_VERSION}/fs/${kind}.json`;
