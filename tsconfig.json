@@ -15,6 +15,7 @@
     "target": "ES2024",
     "allowJs": false,
     "forceConsistentCasingInFileNames": true,
+    "allowImportingTsExtensions": true,
     "paths": {
       "~/*": ["./src/*"]
     },
