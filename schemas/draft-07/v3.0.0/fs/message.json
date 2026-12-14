@@ -1,0 +1,820 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"oneOf": [
+		{
+			"type": "object",
+			"properties": {
+				"id": {
+					"description": "Identifier of the item.",
+					"type": "string"
+				},
+				"name": {
+					"description": "Display name of the message.",
+					"type": "string"
+				},
+				"content": {
+					"type": "string",
+					"description": "Payload sent over the connection."
+				},
+				"contentType": {
+					"type": "string",
+					"enum": [
+						"text",
+						"json",
+						"xml",
+						"html",
+						"hex",
+						"base64"
+					],
+					"description": "How the payload is encoded."
+				},
+				"order": {
+					"description": "Fractional index that orders the file among its siblings. Lower values come first.",
+					"type": "number"
+				},
+				"$kind": {
+					"type": "string",
+					"const": "websocket-message",
+					"description": "Type identifier for the message file."
+				}
+			},
+			"required": [
+				"content",
+				"contentType",
+				"$kind"
+			],
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 WebSocket message file"
+		},
+		{
+			"type": "object",
+			"properties": {
+				"id": {
+					"description": "Identifier of the item.",
+					"type": "string"
+				},
+				"name": {
+					"description": "Display name of the message.",
+					"type": "string"
+				},
+				"description": {
+					"description": "Human-readable note about the message.",
+					"type": "string"
+				},
+				"eventName": {
+					"type": "string",
+					"description": "Socket.IO event the message is emitted as."
+				},
+				"acknowledgement": {
+					"description": "Whether the client waits for the server to acknowledge the message.",
+					"type": "boolean"
+				},
+				"args": {
+					"minItems": 1,
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"content": {
+								"type": "string",
+								"description": "Payload of the argument."
+							},
+							"contentType": {
+								"type": "string",
+								"enum": [
+									"text",
+									"json",
+									"hex",
+									"base64"
+								],
+								"description": "How the payload is encoded."
+							}
+						},
+						"required": [
+							"content",
+							"contentType"
+						],
+						"additionalProperties": false
+					},
+					"description": "Arguments sent with the event, in order."
+				},
+				"order": {
+					"description": "Fractional index that orders the file among its siblings. Lower values come first.",
+					"type": "number"
+				},
+				"$kind": {
+					"type": "string",
+					"const": "socket.io-message",
+					"description": "Type identifier for the message file."
+				}
+			},
+			"required": [
+				"eventName",
+				"args",
+				"$kind"
+			],
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 Socket.IO message file"
+		},
+		{
+			"type": "object",
+			"properties": {
+				"id": {
+					"description": "Identifier of the item.",
+					"type": "string"
+				},
+				"name": {
+					"description": "Display name of the message.",
+					"type": "string"
+				},
+				"description": {
+					"description": "Human-readable note about the message.",
+					"type": "string"
+				},
+				"content": {
+					"type": "string",
+					"description": "Payload of the message."
+				},
+				"topic": {
+					"type": "string",
+					"description": "Topic the message is published to."
+				},
+				"qos": {
+					"description": "Delivery guarantee for the message.",
+					"type": "number",
+					"enum": [
+						0,
+						1,
+						2
+					]
+				},
+				"retain": {
+					"description": "Whether the broker retains the message for later subscribers.",
+					"type": "boolean"
+				},
+				"contentType": {
+					"type": "string",
+					"enum": [
+						"text",
+						"json",
+						"hex",
+						"base64"
+					],
+					"description": "How the payload is encoded."
+				},
+				"properties": {
+					"description": "MQTT 5 properties sent with the message.",
+					"type": "object",
+					"properties": {
+						"payloadFormatIndicator": {
+							"description": "Whether the payload is UTF-8 text rather than bytes.",
+							"type": "boolean"
+						},
+						"messageExpiryInterval": {
+							"description": "How long the broker keeps the message, in seconds.",
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"topicAlias": {
+							"description": "Short alias standing in for the topic name.",
+							"type": "integer",
+							"minimum": -9007199254740991,
+							"maximum": 9007199254740991
+						},
+						"responseTopic": {
+							"description": "Topic a reply to the message is sent to.",
+							"type": "string"
+						},
+						"correlationData": {
+							"description": "Opaque value that ties a reply back to this message.",
+							"type": "string"
+						},
+						"subscriptionIdentifier": {
+							"description": "Identifier of the subscription the message arrived on.",
+							"type": "integer",
+							"minimum": -9007199254740991,
+							"maximum": 9007199254740991
+						},
+						"contentType": {
+							"description": "MIME type of the payload.",
+							"type": "string"
+						},
+						"userProperties": {
+							"description": "Custom key-value properties sent with the message.",
+							"oneOf": [
+								{
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"key": {
+												"type": "string",
+												"description": "Name of the entry."
+											},
+											"value": {
+												"type": "string",
+												"description": "Value of the entry."
+											}
+										},
+										"required": [
+											"key",
+											"value"
+										],
+										"additionalProperties": false
+									}
+								},
+								{
+									"type": "object",
+									"propertyNames": {
+										"type": "string"
+									},
+									"additionalProperties": {
+										"type": "string"
+									}
+								}
+							]
+						}
+					},
+					"additionalProperties": false
+				},
+				"order": {
+					"description": "Fractional index that orders the file among its siblings. Lower values come first.",
+					"type": "number"
+				},
+				"$kind": {
+					"type": "string",
+					"const": "mqtt-message",
+					"description": "Type identifier for the message file."
+				}
+			},
+			"required": [
+				"content",
+				"topic",
+				"contentType",
+				"$kind"
+			],
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 MQTT message file"
+		},
+		{
+			"type": "object",
+			"properties": {
+				"id": {
+					"description": "Identifier of the item.",
+					"type": "string"
+				},
+				"name": {
+					"description": "Display name of the message.",
+					"type": "string"
+				},
+				"topic": {
+					"type": "string",
+					"description": "Topic the message is sent to."
+				},
+				"key": {
+					"description": "Key the message is partitioned by. Omitted, partitioning is left to the producer.",
+					"type": "object",
+					"properties": {
+						"contentType": {
+							"type": "string",
+							"enum": [
+								"base64",
+								"hex",
+								"json",
+								"text"
+							],
+							"description": "How the payload is encoded."
+						},
+						"content": {
+							"type": "string",
+							"description": "Payload, as text."
+						}
+					},
+					"required": [
+						"contentType",
+						"content"
+					],
+					"additionalProperties": false
+				},
+				"value": {
+					"description": "Body of the message. Omitted, the message is a tombstone, which differs from an empty `content`.",
+					"type": "object",
+					"properties": {
+						"contentType": {
+							"type": "string",
+							"enum": [
+								"base64",
+								"hex",
+								"json",
+								"text"
+							],
+							"description": "How the payload is encoded."
+						},
+						"content": {
+							"type": "string",
+							"description": "Payload, as text."
+						}
+					},
+					"required": [
+						"contentType",
+						"content"
+					],
+					"additionalProperties": false
+				},
+				"headers": {
+					"description": "Headers sent with the message.",
+					"oneOf": [
+						{
+							"type": "array",
+							"items": {
+								"type": "object",
+								"properties": {
+									"key": {
+										"type": "string",
+										"description": "Name of the entry."
+									},
+									"value": {
+										"type": "string",
+										"description": "Value of the entry."
+									},
+									"disabled": {
+										"description": "Whether the entry is excluded from the request.",
+										"type": "boolean"
+									},
+									"description": {
+										"description": "Human-readable note about the entry.",
+										"type": "string"
+									}
+								},
+								"required": [
+									"key",
+									"value"
+								],
+								"additionalProperties": false
+							}
+						},
+						{
+							"type": "object",
+							"propertyNames": {
+								"type": "string"
+							},
+							"additionalProperties": {
+								"type": "string"
+							}
+						}
+					]
+				},
+				"schema": {
+					"description": "Schema for this message's topic, overriding the request-level one.",
+					"oneOf": [
+						{
+							"type": "object",
+							"properties": {
+								"source": {
+									"type": "string",
+									"const": "none",
+									"description": "Where the schema is loaded from."
+								}
+							},
+							"required": [
+								"source"
+							],
+							"additionalProperties": false
+						},
+						{
+							"type": "object",
+							"properties": {
+								"source": {
+									"type": "string",
+									"const": "auto",
+									"description": "Where the schema is loaded from."
+								}
+							},
+							"required": [
+								"source"
+							],
+							"additionalProperties": false
+						},
+						{
+							"type": "object",
+							"properties": {
+								"source": {
+									"type": "string",
+									"const": "file",
+									"description": "Where the schema is loaded from."
+								},
+								"location": {
+									"type": "string",
+									"description": "Path to the schema file, relative to the working directory."
+								}
+							},
+							"required": [
+								"source",
+								"location"
+							],
+							"additionalProperties": false
+						},
+						{
+							"type": "object",
+							"properties": {
+								"source": {
+									"type": "string",
+									"const": "api",
+									"description": "Where the schema is loaded from."
+								},
+								"apiId": {
+									"type": "string",
+									"description": "Identifier of the Postman API."
+								},
+								"versionId": {
+									"type": "string",
+									"description": "Identifier of the API version the schema belongs to."
+								},
+								"releaseId": {
+									"description": "Identifier of the release to pin the schema to. Defaults to the latest.",
+									"type": "string"
+								}
+							},
+							"required": [
+								"source",
+								"apiId",
+								"versionId"
+							],
+							"additionalProperties": false
+						},
+						{
+							"type": "object",
+							"properties": {
+								"source": {
+									"type": "string",
+									"const": "specification",
+									"description": "Where the schema is loaded from."
+								},
+								"specificationId": {
+									"type": "string",
+									"description": "Identifier of the Postman specification."
+								}
+							},
+							"required": [
+								"source",
+								"specificationId"
+							],
+							"additionalProperties": false
+						},
+						{
+							"type": "object",
+							"properties": {
+								"source": {
+									"type": "string",
+									"const": "url",
+									"description": "Where the schema is loaded from."
+								},
+								"url": {
+									"type": "string",
+									"description": "URL the schema is fetched from."
+								},
+								"auth": {
+									"description": "Credentials used to fetch the schema.",
+									"oneOf": [
+										{
+											"oneOf": [
+												{
+													"type": "object",
+													"properties": {
+														"id": {
+															"description": "Identifier of the credential set.",
+															"type": "string"
+														},
+														"name": {
+															"description": "Display name of the credential set.",
+															"type": "string"
+														},
+														"description": {
+															"description": "Human-readable note about the credential set.",
+															"type": "string"
+														},
+														"type": {
+															"type": "string",
+															"const": "noauth",
+															"description": "No authorization."
+														}
+													},
+													"required": [
+														"type"
+													],
+													"additionalProperties": false
+												},
+												{
+													"type": "object",
+													"properties": {
+														"name": {
+															"description": "Display name of the credential set.",
+															"type": "string"
+														},
+														"description": {
+															"description": "Human-readable note about the credential set.",
+															"type": "string"
+														},
+														"credentials": {
+															"description": "Credential fields for the auth type, as key-value pairs.",
+															"oneOf": [
+																{
+																	"type": "array",
+																	"items": {
+																		"type": "object",
+																		"properties": {
+																			"key": {
+																				"type": "string",
+																				"description": "Name of the credential field."
+																			},
+																			"value": {
+																				"description": "Value of the credential field."
+																			}
+																		},
+																		"required": [
+																			"key",
+																			"value"
+																		],
+																		"additionalProperties": false
+																	},
+																	"description": "Credential fields for the auth type, as key-value pairs."
+																},
+																{
+																	"type": "object",
+																	"propertyNames": {
+																		"type": "string"
+																	},
+																	"additionalProperties": {},
+																	"description": "Credential fields for the auth type, as key-value pairs."
+																}
+															]
+														},
+														"type": {
+															"type": "string",
+															"enum": [
+																"awsv4",
+																"basic",
+																"bearer",
+																"hawk",
+																"oauth1",
+																"oauth2",
+																"apikey",
+																"edgegrid",
+																"jwt",
+																"digest",
+																"ntlm",
+																"asap",
+																"azure",
+																"sasl",
+																"inherit"
+															],
+															"description": "Auth scheme to apply. `inherit` takes the credentials of the nearest ancestor that defines them."
+														}
+													},
+													"required": [
+														"type"
+													],
+													"additionalProperties": false
+												}
+											]
+										},
+										{
+											"type": "array",
+											"items": {
+												"oneOf": [
+													{
+														"type": "object",
+														"properties": {
+															"id": {
+																"type": "string",
+																"description": "Identifier of the credential set."
+															},
+															"name": {
+																"type": "string",
+																"description": "Display name of the credential set."
+															},
+															"description": {
+																"description": "Human-readable note about the credential set.",
+																"type": "string"
+															},
+															"rules": {
+																"description": "Conditions that select this credential set. A request uses the first set whose rules all match.",
+																"oneOf": [
+																	{
+																		"type": "array",
+																		"items": {
+																			"type": "object",
+																			"properties": {
+																				"key": {
+																					"type": "string",
+																					"enum": [
+																						"url"
+																					],
+																					"description": "Property the rule matches on."
+																				},
+																				"value": {
+																					"type": "string",
+																					"description": "Value the property has to match."
+																				}
+																			},
+																			"required": [
+																				"key",
+																				"value"
+																			],
+																			"additionalProperties": false
+																		},
+																		"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
+																	},
+																	{
+																		"type": "object",
+																		"properties": {
+																			"url": {
+																				"type": "string",
+																				"description": "URL pattern the credential set matches."
+																			}
+																		},
+																		"required": [
+																			"url"
+																		],
+																		"additionalProperties": false,
+																		"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
+																	}
+																]
+															},
+															"type": {
+																"type": "string",
+																"const": "noauth",
+																"description": "No authorization."
+															}
+														},
+														"required": [
+															"id",
+															"name",
+															"type"
+														],
+														"additionalProperties": false
+													},
+													{
+														"type": "object",
+														"properties": {
+															"id": {
+																"type": "string",
+																"description": "Identifier of the credential set."
+															},
+															"name": {
+																"type": "string",
+																"description": "Display name of the credential set."
+															},
+															"description": {
+																"description": "Human-readable note about the credential set.",
+																"type": "string"
+															},
+															"rules": {
+																"description": "Conditions that select this credential set. A request uses the first set whose rules all match.",
+																"oneOf": [
+																	{
+																		"type": "array",
+																		"items": {
+																			"type": "object",
+																			"properties": {
+																				"key": {
+																					"type": "string",
+																					"enum": [
+																						"url"
+																					],
+																					"description": "Property the rule matches on."
+																				},
+																				"value": {
+																					"type": "string",
+																					"description": "Value the property has to match."
+																				}
+																			},
+																			"required": [
+																				"key",
+																				"value"
+																			],
+																			"additionalProperties": false
+																		},
+																		"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
+																	},
+																	{
+																		"type": "object",
+																		"properties": {
+																			"url": {
+																				"type": "string",
+																				"description": "URL pattern the credential set matches."
+																			}
+																		},
+																		"required": [
+																			"url"
+																		],
+																		"additionalProperties": false,
+																		"description": "Conditions that select this credential set. A request uses the first set whose rules all match."
+																	}
+																]
+															},
+															"credentials": {
+																"description": "Credential fields for the auth type, as key-value pairs.",
+																"oneOf": [
+																	{
+																		"type": "array",
+																		"items": {
+																			"type": "object",
+																			"properties": {
+																				"key": {
+																					"type": "string",
+																					"description": "Name of the credential field."
+																				},
+																				"value": {
+																					"description": "Value of the credential field."
+																				}
+																			},
+																			"required": [
+																				"key",
+																				"value"
+																			],
+																			"additionalProperties": false
+																		},
+																		"description": "Credential fields for the auth type, as key-value pairs."
+																	},
+																	{
+																		"type": "object",
+																		"propertyNames": {
+																			"type": "string"
+																		},
+																		"additionalProperties": {},
+																		"description": "Credential fields for the auth type, as key-value pairs."
+																	}
+																]
+															},
+															"type": {
+																"type": "string",
+																"enum": [
+																	"awsv4",
+																	"basic",
+																	"bearer",
+																	"hawk",
+																	"oauth1",
+																	"oauth2",
+																	"apikey",
+																	"edgegrid",
+																	"jwt",
+																	"digest",
+																	"ntlm",
+																	"asap",
+																	"azure",
+																	"sasl"
+																],
+																"description": "Auth scheme to apply."
+															}
+														},
+														"required": [
+															"id",
+															"name",
+															"type"
+														],
+														"additionalProperties": false
+													}
+												]
+											}
+										}
+									]
+								}
+							},
+							"required": [
+								"source",
+								"url"
+							],
+							"additionalProperties": false
+						}
+					]
+				},
+				"partition": {
+					"description": "Partition to send to, bypassing the producer's partitioner.",
+					"type": "number"
+				},
+				"timestamp": {
+					"description": "Epoch milliseconds stamped on the message, overriding the send-time stamp.",
+					"type": "number"
+				},
+				"order": {
+					"description": "Fractional index that orders the file among its siblings. Lower values come first.",
+					"type": "number"
+				},
+				"$kind": {
+					"type": "string",
+					"const": "kafka-message",
+					"description": "Type identifier for the message file."
+				}
+			},
+			"required": [
+				"topic",
+				"$kind"
+			],
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 Kafka message file"
+		}
+	],
+	"title": "Postman Collection v3.0.0 message file"
+}

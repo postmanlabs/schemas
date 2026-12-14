@@ -13,8 +13,11 @@
  * Output layout (per resource kind, e.g. "collection"):
  *   src/generated/schemas/{resource}/{draft}/{version}.json   (viewer bundle, INCLUDED_DRAFTS only)
  *   public/{resource}/json/{version}/{draft}/{resource}.json  (raw download, every draft)
+ *   public/{resource}/{version}/{resource}.json               (raw download, viewer draft, next to the docs page)
  *   public/json/...                                           (legacy raw URLs, see legacy-urls.ts)
- *   public/_redirects                                         (legacy docs URL 301s, see legacy-urls.ts)
+ *   public/{resource}/{version}/fs/{file}.json                (copied as-is from schemas/{draft}/{version}/fs/, viewer draft)
+ *   public/_headers                                           (static rules + canonical Links, see legacy-urls.ts)
+ *   public/_redirects                                         (old docs URL 301s, see legacy-urls.ts)
  *
  * Run as a script to regenerate everything; import `writeSchemas` to write the
  * schema files elsewhere (used by tests).
@@ -23,7 +26,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
-import { VIEWER_DRAFT, legacyRedirectsFile, legacyUrls } from './legacy-urls.ts';
+import { VIEWER_DRAFT, headersFile, legacyRedirectsFile, legacyUrls, viewerPage } from './legacy-urls.ts';
 
 const require = createRequire(import.meta.url);
 const semver = require('semver');
@@ -90,6 +93,29 @@ function listVersions() {
   return versionsByDraft;
 }
 
+/**
+ * The v3 filesystem-format schemas in schemas/{VIEWER_DRAFT}/{version}/fs/, one per file
+ * kind, served unchanged next to the version's docs page.
+ *
+ * @param {string[]} versions
+ * @returns {{source: string, path: string}[]}
+ */
+function fsSchemaFiles(versions) {
+  return versions.flatMap((version) => {
+    const dir = path.join(SCHEMA_DIR, VIEWER_DRAFT, version, 'fs');
+
+    if (!fs.existsSync(dir)) {
+      return [];
+    }
+
+    return fs
+      .readdirSync(dir)
+      .filter((file) => file.endsWith('.json'))
+      .sort()
+      .map((file) => ({ source: path.join(dir, file), path: `${viewerPage(version)}/fs/${file}` }));
+  });
+}
+
 /** Compiled collection schema for schemas/{draft}/{version}. */
 function loadSchema(draft, version) {
   const versionSchemaDir = path.join(SCHEMA_DIR, draft, version);
@@ -137,17 +163,23 @@ export function writeSchemas({ publicDir = PUBLIC_DIR, schemaOutDir = SCHEMA_OUT
     }
   }
 
-  // Static copies at every hosted URL, incl. /collection/json/{version}/{draft}/collection.json.
+  // Static copies at every hosted URL, incl. /collection/{version}/collection.json.
   const { raw } = legacyUrls(versionsByDraft);
 
   for (const file of raw) {
     writeFile(path.join(publicDir, file.path), serialized.get(`${file.draft}/${file.version}`));
   }
 
-  // Legacy docs URLs → 301, applied by Cloudflare before the assets and the Worker.
-  writeFile(path.join(publicDir, '_redirects'), legacyRedirectsFile(versionsByDraft));
+  const fsFiles = fsSchemaFiles(versionsByDraft[VIEWER_DRAFT] ?? []);
 
-  return { entries, rawPaths: raw.map((f) => f.path) };
+  for (const file of fsFiles) {
+    writeFile(path.join(publicDir, file.path), fs.readFileSync(file.source));
+  }
+
+  writeFile(path.join(publicDir, '_redirects'), legacyRedirectsFile(versionsByDraft));
+  writeFile(path.join(publicDir, '_headers'), headersFile(versionsByDraft));
+
+  return { entries, rawPaths: [...raw.map((f) => f.path), ...fsFiles.map((f) => f.path)] };
 }
 
 function main() {
@@ -155,7 +187,7 @@ function main() {
   fs.rmSync(SCHEMA_OUT_DIR, { recursive: true, force: true });
   fs.mkdirSync(SCHEMA_OUT_DIR, { recursive: true });
   for (const resource of RESOURCE_ORDER) {
-    fs.rmSync(path.join(PUBLIC_DIR, resource, 'json'), { recursive: true, force: true });
+    fs.rmSync(path.join(PUBLIC_DIR, resource), { recursive: true, force: true });
   }
   // Legacy /json/... layout.
   fs.rmSync(path.join(PUBLIC_DIR, 'json'), { recursive: true, force: true });
