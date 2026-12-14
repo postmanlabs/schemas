@@ -43,7 +43,8 @@
 				"contentType",
 				"$kind"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 WebSocket message file"
 		},
 		{
 			"type": "object",
@@ -112,7 +113,8 @@
 				"args",
 				"$kind"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 Socket.IO message file"
 		},
 		{
 			"type": "object",
@@ -252,7 +254,8 @@
 				"contentType",
 				"$kind"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 MQTT message file"
 		},
 		{
 			"type": "object",
@@ -809,7 +812,9 @@
 				"topic",
 				"$kind"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 Kafka message file"
 		}
-	]
+	],
+	"title": "Postman Collection v3.0.0 message file"
 }

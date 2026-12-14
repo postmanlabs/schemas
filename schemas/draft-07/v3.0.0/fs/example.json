@@ -673,7 +673,8 @@
 				"response",
 				"$kind"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 HTTP example file"
 		},
 		{
 			"type": "object",
@@ -1400,7 +1401,8 @@
 				"response",
 				"$kind"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 GraphQL example file"
 		},
 		{
 			"type": "object",
@@ -2165,7 +2167,8 @@
 				"response",
 				"$kind"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 gRPC example file"
 		},
 		{
 			"type": "object",
@@ -2468,7 +2471,8 @@
 				"$kind",
 				"response"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 WebSocket example file"
 		},
 		{
 			"type": "object",
@@ -2804,7 +2808,8 @@
 				"$kind",
 				"response"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 Socket.IO example file"
 		},
 		{
 			"type": "object",
@@ -3452,7 +3457,9 @@
 				"$kind",
 				"response"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 MQTT example file"
 		}
-	]
+	],
+	"title": "Postman Collection v3.0.0 example file"
 }

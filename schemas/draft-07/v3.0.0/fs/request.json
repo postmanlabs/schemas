@@ -579,6 +579,10 @@
 						"properties": {
 							"type": {
 								"type": "string",
+								"enum": [
+									"beforeRequest",
+									"afterResponse"
+								],
 								"description": "Lifecycle point the script runs at."
 							},
 							"code": {
@@ -770,7 +774,8 @@
 			"required": [
 				"$kind"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 HTTP request file"
 		},
 		{
 			"type": "object",
@@ -1392,6 +1397,10 @@
 						"properties": {
 							"type": {
 								"type": "string",
+								"enum": [
+									"beforeQuery",
+									"afterResponse"
+								],
 								"description": "Lifecycle point the script runs at."
 							},
 							"code": {
@@ -1483,7 +1492,8 @@
 			"required": [
 				"$kind"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 GraphQL request file"
 		},
 		{
 			"type": "object",
@@ -2133,6 +2143,11 @@
 						"properties": {
 							"type": {
 								"type": "string",
+								"enum": [
+									"beforeInvoke",
+									"onIncomingMessage",
+									"afterResponse"
+								],
 								"description": "Lifecycle point the script runs at."
 							},
 							"code": {
@@ -2224,7 +2239,8 @@
 			"required": [
 				"$kind"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 gRPC request file"
 		},
 		{
 			"type": "object",
@@ -2404,7 +2420,8 @@
 			"required": [
 				"$kind"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 WebSocket request file"
 		},
 		{
 			"type": "object",
@@ -2616,7 +2633,8 @@
 			"required": [
 				"$kind"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 Socket.IO request file"
 		},
 		{
 			"type": "object",
@@ -3096,7 +3114,8 @@
 			"required": [
 				"$kind"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 MQTT request file"
 		},
 		{
 			"oneOf": [
@@ -3235,6 +3254,12 @@
 								"properties": {
 									"type": {
 										"type": "string",
+										"enum": [
+											"beforeConnect",
+											"afterConnect",
+											"afterResponse",
+											"afterDisconnect"
+										],
 										"description": "Lifecycle point the script runs at."
 									},
 									"code": {
@@ -3535,6 +3560,12 @@
 								"properties": {
 									"type": {
 										"type": "string",
+										"enum": [
+											"beforeConnect",
+											"afterConnect",
+											"afterResponse",
+											"afterDisconnect"
+										],
 										"description": "Lifecycle point the script runs at."
 									},
 									"code": {
@@ -3692,7 +3723,8 @@
 					],
 					"additionalProperties": false
 				}
-			]
+			],
+			"title": "Postman Collection v3.0.0 MCP request file"
 		},
 		{
 			"type": "object",
@@ -4037,7 +4069,8 @@
 			"required": [
 				"$kind"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 LLM request file"
 		},
 		{
 			"oneOf": [
@@ -5485,7 +5518,8 @@
 					],
 					"additionalProperties": false
 				}
-			]
+			],
+			"title": "Postman Collection v3.0.0 data request file"
 		},
 		{
 			"oneOf": [
@@ -6082,6 +6116,13 @@
 								"properties": {
 									"type": {
 										"type": "string",
+										"enum": [
+											"beforeConsume",
+											"onIncomingMessage",
+											"afterConsume",
+											"beforeProduce",
+											"afterProduce"
+										],
 										"description": "Lifecycle point the script runs at."
 									},
 									"code": {
@@ -6774,6 +6815,13 @@
 								"properties": {
 									"type": {
 										"type": "string",
+										"enum": [
+											"beforeConsume",
+											"onIncomingMessage",
+											"afterConsume",
+											"beforeProduce",
+											"afterProduce"
+										],
 										"description": "Lifecycle point the script runs at."
 									},
 									"code": {
@@ -7433,9 +7481,11 @@
 					],
 					"additionalProperties": false
 				}
-			]
+			],
+			"title": "Postman Collection v3.0.0 Kafka request file"
 		}
 	],
+	"title": "Postman Collection v3.0.0 request file",
 	"definitions": {
 		"v3-data-visualization": {
 			"oneOf": [

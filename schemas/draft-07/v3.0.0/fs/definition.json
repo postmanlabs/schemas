@@ -39,6 +39,10 @@
 												"description": "Whether the variable is excluded from resolution.",
 												"type": "boolean"
 											},
+											"description": {
+												"description": "Human-readable note about the variable.",
+												"type": "string"
+											},
 											"source": {
 												"description": "Vault the value is read from at run time.",
 												"oneOf": [
@@ -331,6 +335,10 @@
 												"type": "boolean",
 												"const": false,
 												"description": "Whether the variable references a secret rather than an inline value."
+											},
+											"description": {
+												"description": "Human-readable note about the variable.",
+												"type": "string"
 											}
 										},
 										"required": [
@@ -357,6 +365,24 @@
 						"properties": {
 							"type": {
 								"type": "string",
+								"enum": [
+									"graphql:beforeQuery",
+									"graphql:afterResponse",
+									"grpc:beforeInvoke",
+									"grpc:onIncomingMessage",
+									"grpc:afterResponse",
+									"http:beforeRequest",
+									"http:afterResponse",
+									"kafka:beforeConsume",
+									"kafka:onIncomingMessage",
+									"kafka:afterConsume",
+									"kafka:beforeProduce",
+									"kafka:afterProduce",
+									"mcp:beforeConnect",
+									"mcp:afterConnect",
+									"mcp:afterResponse",
+									"mcp:afterDisconnect"
+								],
 								"description": "Lifecycle point the script runs at."
 							},
 							"code": {
@@ -747,7 +773,8 @@
 			"required": [
 				"$kind"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 collection definition file"
 		},
 		{
 			"type": "object",
@@ -771,6 +798,24 @@
 						"properties": {
 							"type": {
 								"type": "string",
+								"enum": [
+									"graphql:beforeQuery",
+									"graphql:afterResponse",
+									"grpc:beforeInvoke",
+									"grpc:onIncomingMessage",
+									"grpc:afterResponse",
+									"http:beforeRequest",
+									"http:afterResponse",
+									"kafka:beforeConsume",
+									"kafka:onIncomingMessage",
+									"kafka:afterConsume",
+									"kafka:beforeProduce",
+									"kafka:afterProduce",
+									"mcp:beforeConnect",
+									"mcp:afterConnect",
+									"mcp:afterResponse",
+									"mcp:afterDisconnect"
+								],
 								"description": "Lifecycle point the script runs at."
 							},
 							"code": {
@@ -1165,8 +1210,10 @@
 			"required": [
 				"$kind"
 			],
-			"additionalProperties": false
+			"additionalProperties": false,
+			"title": "Postman Collection v3.0.0 folder definition file"
 		}
 	],
+	"title": "Postman Collection v3.0.0 definition file",
 	"description": "Collection or folder definition file."
 }
